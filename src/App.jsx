@@ -8,8 +8,7 @@ const App = () => {
     <>
       <Router>
         <Routes>
-          <Route path="/" element={<h1>Home</h1>} />
-          <Route path="/create-posts" element={<CreatePost />} />
+          <Route path="/" element={<CreatePost />} />
           <Route path="/feed" element={<Feed />} />
         </Routes>
       </Router>

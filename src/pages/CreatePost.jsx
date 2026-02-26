@@ -3,11 +3,14 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
 const CreatePost = () => {
+  const navigate = useNavigate();
   const handleSubmit = async (e) => {
-    const navigate = useNavigate();
     e.preventDefault();
 
-    const formData = new FormData(e.target);
+    const formData = new FormData();
+    formData.append("image", e.target.image.files[0]);
+    formData.append("caption", e.target.caption.value);
+    console.log(Object.fromEntries(formData));
 
     axios.post("http://localhost:3000/create-posts", formData).then((res) => {
       navigate("/feed");
